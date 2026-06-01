@@ -1,0 +1,55 @@
+/*
+ * main.cpp
+ *
+ *  Created on: May 31, 2026
+ *      Author: Moreau
+ */
+
+#include <iostream>
+#include <sstream>
+#include <string>
+using namespace std;
+
+int main() {
+    string input;
+    int a, b, c;
+
+    cout << "Enter three integers (use commas or spaces): ";
+    getline(cin, input);
+
+    // Replace commas with spaces
+    for (char& ch : input) {
+        if (ch == ',')
+            ch = ' ';
+    }
+
+    // Parse using stringstream
+    stringstream ss(input);
+    ss >> a >> b >> c;
+
+    // Dynamic memory
+    int* pA = new int(a);
+    int* pB = new int(b);
+    int* pC = new int(c);
+
+    cout << "\n--- Variable Values ---\n";
+    cout << "a = " << a << endl;
+    cout << "b = " << b << endl;
+    cout << "c = " << c << endl;
+
+    cout << "\n--- Pointer Values (Dereferenced) ---\n";
+    cout << "*pA = " << *pA << endl;
+    cout << "*pB = " << *pB << endl;
+	cout << "*pC = " << *pC << endl;
+
+    cout << "\n--- Pointer Values ---\n";
+    cout << "*pA = " << *pA << endl;
+    cout << "*pB = " << *pB << endl;
+    cout << "*pC = " << *pC << endl;
+
+    delete pA;
+    delete pB;
+    delete pC;
+
+    return 0;
+}

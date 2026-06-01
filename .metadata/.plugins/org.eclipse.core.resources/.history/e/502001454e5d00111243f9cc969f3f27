@@ -1,0 +1,51 @@
+/*
+ * main.cpp
+ *
+ *  Created on: May 31, 2026
+ *      Author: Moreau
+ */
+
+#include <iostream>
+#include <sstream>
+#include <string>
+using namespace std;
+
+
+int main() {
+    // Step 1: Ask the user for three integers
+    string input;
+	int a, b, c;
+
+    cout << "Enter three integers separating them by using a comma or space: ";
+    getline(cin, input);
+
+    // Replace Commas with Spaces
+    for (char& ch : input) {
+    	if (ch == ',')
+    		ch = ' ';
+    }
+
+    //Parse using stringstream
+    stringstream ss(input);
+    ss >> a >> b >> c;
+
+    //Dynamic Memory
+    int* pA = new int(a);
+    int* pB = new int(b);
+    int* pC = new int(c);
+
+    //Free the allocated memory
+    delete pA;
+    delete pB;
+    delete pC;
+
+    //Set pointers to nullptr for safety
+    pA = nullptr;
+    pB = nullptr;
+    pC = nullptr;
+
+    return 0;
+}
+
+
+

@@ -1,0 +1,5 @@
+19:18:13 **** Incremental Build of configuration Debug for project Integer Pointers Program ****
+Info: Internal Builder is used for build
+g++ -O0 -g3 -Wall -c -fmessage-length=0 -o main.o "..\\main.cpp" 
+g++ -o "Integer Pointers Program.exe" main.o 
+Info: Nothing to build for Integer Pointers Program
